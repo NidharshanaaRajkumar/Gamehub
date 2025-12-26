@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Game - Gamehub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .color-box {
+            width: 100px;
+            height: 100px;
+            display: inline-block;
+            margin: 10px;
+            cursor: pointer;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100">
+
+<!-- NAVBAR -->
+<nav class="bg-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16 items-center">
+
+            <!-- LOGO -->
+            <a href="/" class="flex items-center">
+                <h1 class="text-xl font-bold text-indigo-600">🎮 Gamehub</h1>
+            </a>
+
+            <!-- MENU -->
+            <div class="flex items-center space-x-4">
+                <a href="/" class="px-3 py-2 rounded-md text-sm font-medium text-indigo-600 bg-indigo-50">
+                    Home
+                </a>
+                <a href="/lucky-number" class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50">
+                    Lucky Number
+                </a>
+                <a href="/color-game" class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50">
+                    Color Game
+                </a>
+                <a href="/typing-game" class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50">
+                    Typing Game
+                </a>
+                <a href="/memory-game" class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50">
+                    Memory Game
+                </a>
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+<!-- GAME CONTENT -->
+<div class="text-center mt-12">
+    <h2 class="text-2xl font-bold mb-4">🎨 Color Game</h2>
+
+    <p class="mb-4 text-lg">
+        Guess the color:
+        <span id="color-target" class="font-bold text-indigo-600"></span>
+    </p>
+
+    <div id="color-options" class="flex justify-center flex-wrap"></div>
+
+    <button
+        onclick="newColorGame()"
+        class="mt-4 bg-indigo-600 text-white py-2 px-6 rounded-md hover:bg-indigo-700"
+    >
+        New Game
+    </button>
+
+    <p id="color-message" class="mt-4 text-lg font-medium"></p>
+
+    <!-- BACK TO HOME -->
+    <a
+        href="/"
+        class="mt-6 inline-block text-indigo-600 font-medium hover:underline"
+    >
+        ⬅ Back to Home
+    </a>
+</div>
+
+<script src="/js/color-game.js"></script>
+</body>
+</html>

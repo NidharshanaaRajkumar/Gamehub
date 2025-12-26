@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Game - Gamehub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+<!-- NAVBAR -->
+<nav class="bg-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16 items-center">
+
+            <!-- LOGO -->
+            <a href="/" class="flex items-center">
+                <h1 class="text-xl font-bold text-indigo-600">🎮 Gamehub</h1>
+            </a>
+
+            <!-- MENU -->
+            <div class="flex items-center space-x-4">
+                <a href="/" class="px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-md">
+                    Home
+                </a>
+                <a href="/lucky-number" class="px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-md">
+                    Lucky Number
+                </a>
+                <a href="/color-game" class="px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-md">
+                    Color Game
+                </a>
+                <a href="/typing-game"
+                   class="px-3 py-2 text-sm font-medium text-indigo-600 bg-indigo-50 rounded-md">
+                    Typing Game
+                </a>
+                <a href="/memory-game" class="px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-md">
+                    Memory Game
+                </a>
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+<!-- GAME CARD -->
+<div class="flex items-center justify-center mt-12">
+    <div class="bg-white p-8 rounded-lg shadow-md w-full max-w-sm text-center">
+
+        <h2 class="text-2xl font-bold mb-4">⌨️ Typing Game</h2>
+
+        <p class="mb-4 text-lg">
+            Type the word:
+            <span id="typing-word" class="font-bold text-3xl text-indigo-600"></span>
+        </p>
+
+        <input
+            type="text"
+            id="typing-input"
+            oninput="typeWord()"
+            class="mt-1 w-full px-3 py-2 border rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
+            placeholder="Start typing..."
+        >
+
+        <p id="typing-message" class="mt-4 text-lg font-medium"></p>
+
+        <p class="mt-2 text-gray-700">
+            Correct words:
+            <span id="typing-correct" class="font-semibold"></span>
+        </p>
+
+        <!-- BACK TO HOME -->
+        <a
+            href="/"
+            class="mt-6 block text-indigo-600 font-medium hover:underline"
+        >
+            ⬅ Back to Home
+        </a>
+
+    </div>
+</div>
+
+<script src="/js/typing-game.js"></script>
+</body>
+</html>

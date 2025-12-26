@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Game - Gamehub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+<!-- NAVBAR -->
+<nav class="bg-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16 items-center">
+
+            <!-- LOGO -->
+            <a href="/" class="text-xl font-bold text-indigo-600">
+                🎮 Gamehub
+            </a>
+
+            <!-- MENU -->
+            <div class="flex items-center space-x-4">
+                <a href="/" class="px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-md">
+                    Home
+                </a>
+                <a href="/lucky-number" class="px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-md">
+                    Lucky Number
+                </a>
+                <a href="/color-game" class="px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-md">
+                    Color Game
+                </a>
+                <a href="/typing-game" class="px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-md">
+                    Typing Game
+                </a>
+                <a href="/memory-game"
+                   class="px-3 py-2 text-sm font-medium text-indigo-600 bg-indigo-50 rounded-md">
+                    Memory Game
+                </a>
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+<!-- GAME CARD -->
+<div class="flex items-center justify-center mt-12">
+    <div class="bg-white p-8 rounded-lg shadow-md w-full max-w-md text-center">
+
+        <h2 class="text-2xl font-bold mb-4">🧠 Memory Game</h2>
+
+        <p class="mb-2 text-gray-700">
+            ⏱ Time:
+            <span id="time" class="font-semibold">0</span>s |
+            ⭐ Score:
+            <span id="score" class="font-semibold">0</span>
+        </p>
+
+        <p id="message" class="mb-4 text-lg text-green-600"></p>
+
+        <!-- GRID -->
+        <div id="grid" class="grid grid-cols-4 gap-3 justify-center mb-4"></div>
+
+        <button
+            onclick="startGame()"
+            class="mt-2 px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700"
+        >
+            🔄 Restart
+        </button>
+
+        <!-- BACK TO HOME -->
+        <a
+            href="/"
+            class="mt-6 block text-indigo-600 font-medium hover:underline"
+        >
+            ⬅ Back to Home
+        </a>
+
+    </div>
+</div>
+
+<script>
+    let cards = [];
+    let lock = false;
+    let score = 0;
+    let time = 0;
+    let timer;
+
+    function startTimer() {
+        clearInterval(timer);
+        time = 0;
+        timer = setInterval(() => {
+            document.getElementById("time").innerText = ++time;
+        }, 1000);
+    }
+
+    async function startGame() {
+        const res = await fetch("/memory-game/start");
+        const data = await res.json();
+
+        cards = data.cards;
+        score = 0;
+        lock = false;
+
+        document.getElementById("score").innerText = score;
+        document.getElementById("message").innerText = "";
+
+        render();
+        startTimer();
+    }
+
+    function render() {
+        const grid = document.getElementById("grid");
+        grid.innerHTML = "";
+
+        cards.forEach((card, index) => {
+            const div = document.createElement("div");
+
+            div.className =
+                "h-16 w-16 flex items-center justify-center text-xl font-bold rounded cursor-pointer " +
+                (card.matched
+                    ? "bg-blue-500 text-white"
+                    : card.open
+                    ? "bg-green-500 text-white"
+                    : "bg-gray-400 text-gray-400");
+
+            div.innerText = card.open || card.matched ? card.value : "?";
+
+            div.onclick = () => flipCard(index);
+            grid.appendChild(div);
+        });
+    }
+
+    async function flipCard(index) {
+        if (lock) return;
+
+        const res = await fetch("/memory-game/flip", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ index })
+        });
+
+        const data = await res.json();
+        cards = data.cards;
+        lock = data.lock;
+
+        if (data.match) {
+            score += 10;
+            document.getElementById("score").innerText = score;
+        }
+
+        if (data.win) {
+            clearInterval(timer);
+            document.getElementById("message").innerText =
+                `🎉 You Won! Time: ${time}s | Score: ${score}`;
+        }
+
+        render();
+    }
+
+    startGame();
+</script>
+
+</body>
+</html>
